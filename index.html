@@ -292,10 +292,6 @@
     }
     .stars { color: var(--red); font-size: 1.1rem; letter-spacing: 0.3rem; margin: 0.5rem 0; }
 
-    /* ── COCTELES ── */
-    #cocteles .section-title h2 { color: var(--green); }
-    #cocteles .category-title { color: var(--green); border-bottom-color: rgba(26,74,46,0.15); }
-
     .cocktail-item {
       padding: 1rem 0;
       border-bottom: 1px solid rgba(44,24,16,0.07);
@@ -538,8 +534,6 @@
   <button class="nav-btn active" onclick="showSection('desayunos', this)">Desayunos</button>
   <button class="nav-btn" onclick="showSection('comidas', this)">Comidas &amp; Cenas</button>
   <button class="nav-btn" onclick="showSection('gochismo', this)">Noche de Gochismo</button>
-  <button class="nav-btn" onclick="showSection('cocteles', this)">Coctelería</button>
-  <button class="nav-btn" onclick="showSection('helados', this)">Helados</button>
 </nav>
 
 <!-- ═══════════════════════════════
@@ -1230,6 +1224,8 @@
       <div class="item-price">14,5 €</div>
     </div>
 
+  </div>
+
   <!-- Tabla alérgenos gochismo -->
   <div class="alerg-table-wrap">
     <div class="alerg-table-title">Tabla de alérgenos — Noche de Gochismo</div>
@@ -1260,5 +1256,25 @@
   </div>
 </section>
 
+<script>
+  function showSection(id, button) {
+    document.querySelectorAll('.section').forEach(section => {
+      section.classList.toggle('active', section.id === id);
+    });
+    document.querySelectorAll('.nav-btn').forEach(navButton => {
+      navButton.classList.toggle('active', navButton === button);
+    });
+    window.scrollTo(0, 0);
+  }
 
-
+  function showSubtab(id, button) {
+    document.querySelectorAll('#desayunos .subtab-panel').forEach(panel => {
+      panel.classList.toggle('active', panel.id === id);
+    });
+    document.querySelectorAll('#desayunos .subtab-btn').forEach(tabButton => {
+      tabButton.classList.toggle('active', tabButton === button);
+    });
+  }
+</script>
+</body>
+</html>
